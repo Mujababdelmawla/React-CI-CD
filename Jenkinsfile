@@ -1,34 +1,27 @@
 pipeline {
-    agent any // any available agent 
+    agent any
+
     stages {
-        stage ('Build') {
+        stage('Build') {
             agent {
                 docker {
                     image 'node:18-alpine'
-                    reuseNode true // reuse the node for the next stages 
+                    reuseNode true
                 }
             }
 
             steps {
                 sh '''
-
-                    ls -l 
+                    ls -l
                     node --version
                     npm --version
 
                     npm install
-                    npm run build 
-
+                    npm run build
                     ls -l
-
-
-
-
-
-
-
                 '''
             }
         }
     }
+
 }
