@@ -12,5 +12,24 @@ pipeline {
                 '''
             }
         }
+        stage('Test') {
+            steps {
+                sh 'npm test'
+            }
+        }
+        stage('Lint') {
+            steps {
+                sh 'npm run lint'
+            }
+        }
+    }
+
+    post {
+        success {
+            echo 'Pipeline completed successfully!'
+        }
+        failure {
+            echo 'Pipeline failed!'
+        }
     }
 }
